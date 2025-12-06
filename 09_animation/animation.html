@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="../public/images/icon.png" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Animation</title>
+  </head>
+  <body class="bg-gray-100 p-8">
+    <a
+      href="../index.html"
+      class="fixed top-4 left-4 bg-white text-purple-500 px-4 py-2 rounded-lg shadow-lg hover:bg-purple-50 transition z-50"
+      >← กลับ</a
+    >
+    <div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow space-y-12">
+      <!-- Spin -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">Spin (หมุน)</h2>
+        <div
+          class="flex gap-8 bg-gray-200 p-8 rounded items-center justify-center"
+        >
+          <div
+            class="animate-spin w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full"
+          ></div>
+          <p class="text-sm">animate-spin - หมุนรอบตัว</p>
+        </div>
+      </section>
+
+      <!-- Ping -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">Ping (ระลอก)</h2>
+        <div
+          class="flex gap-8 bg-gray-200 p-8 rounded items-center justify-center"
+        >
+          <div class="relative">
+            <div
+              class="animate-ping absolute w-16 h-16 bg-purple-500 rounded-full opacity-75"
+            ></div>
+            <div class="relative w-16 h-16 bg-purple-500 rounded-full"></div>
+          </div>
+          <p class="text-sm">animate-ping - ระลอกขยาย</p>
+        </div>
+      </section>
+
+      <!-- Pulse -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">Pulse (เต้น)</h2>
+        <div
+          class="flex gap-8 bg-gray-200 p-8 rounded items-center justify-center"
+        >
+          <div class="animate-pulse w-16 h-16 bg-green-500 rounded-lg"></div>
+          <p class="text-sm">animate-pulse - จางเข้าออก</p>
+        </div>
+      </section>
+
+      <!-- Bounce -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">Bounce (กระดอน)</h2>
+        <div
+          class="flex gap-8 bg-gray-200 p-8 rounded items-center justify-center"
+        >
+          <div class="animate-bounce w-16 h-16 bg-red-500 rounded-full"></div>
+          <p class="text-sm">animate-bounce - กระดอนขึ้นลง</p>
+        </div>
+      </section>
+
+      <!-- Transition -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">Transition (การเปลี่ยนแปลง)</h2>
+        <div class="space-y-4">
+          <button
+            class="bg-blue-500 hover:bg-blue-700 text-white px-6 py-3 rounded transition"
+          >
+            transition - เปลี่ยนทั้งหมด
+          </button>
+          <button
+            class="bg-green-500 hover:bg-green-700 text-white px-6 py-3 rounded transition-colors"
+          >
+            transition-colors - เปลี่ยนสีอย่างเดียว
+          </button>
+          <button
+            class="bg-purple-500 hover:scale-110 text-white px-6 py-3 rounded transition-transform"
+          >
+            transition-transform - ขยายเมื่อ hover
+          </button>
+        </div>
+      </section>
+
+      <!-- Duration -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">Duration (ระยะเวลา)</h2>
+        <div class="space-y-4">
+          <button
+            class="bg-pink-500 hover:bg-pink-700 text-white px-6 py-3 rounded transition duration-150"
+          >
+            duration-150 - เร็ว (150ms)
+          </button>
+          <button
+            class="bg-pink-500 hover:bg-pink-700 text-white px-6 py-3 rounded transition duration-500"
+          >
+            duration-500 - ปานกลาง (500ms)
+          </button>
+          <button
+            class="bg-pink-500 hover:bg-pink-700 text-white px-6 py-3 rounded transition duration-1000"
+          >
+            duration-1000 - ช้า (1000ms)
+          </button>
+        </div>
+      </section>
+
+      <!-- Transform -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">Transform (การแปลงรูป)</h2>
+        <div class="grid grid-cols-2 gap-4 bg-gray-200 p-8 rounded">
+          <div
+            class="bg-yellow-500 text-black p-4 rounded hover:scale-110 transition"
+          >
+            hover:scale-110 - ขยาย
+          </div>
+          <div
+            class="bg-yellow-500 text-black p-4 rounded hover:scale-90 transition"
+          >
+            hover:scale-90 - ย่อ
+          </div>
+          <div
+            class="bg-yellow-500 text-black p-4 rounded hover:rotate-12 transition"
+          >
+            hover:rotate-12 - หมุน
+          </div>
+          <div
+            class="bg-yellow-500 text-black p-4 rounded hover:-rotate-12 transition"
+          >
+            hover:-rotate-12 - หมุนกลับ
+          </div>
+          <div
+            class="bg-yellow-500 text-black p-4 rounded hover:translate-x-4 transition"
+          >
+            hover:translate-x-4 - เลื่อนขวา
+          </div>
+          <div
+            class="bg-yellow-500 text-black p-4 rounded hover:-translate-y-4 transition"
+          >
+            hover:-translate-y-4 - เลื่อนขึ้น
+          </div>
+        </div>
+      </section>
+
+      <!-- Ease -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">Ease (ความลื่นไหล)</h2>
+        <div class="space-y-4">
+          <button
+            class="bg-blue-500 hover:translate-x-8 text-white px-6 py-3 rounded transition ease-linear duration-500 w-full text-left"
+          >
+            ease-linear - เคลื่อนที่เท่าๆ กัน
+          </button>
+          <button
+            class="bg-blue-500 hover:translate-x-8 text-white px-6 py-3 rounded transition ease-in duration-500 w-full text-left"
+          >
+            ease-in - เริ่มช้า จบเร็ว
+          </button>
+          <button
+            class="bg-blue-500 hover:translate-x-8 text-white px-6 py-3 rounded transition ease-out duration-500 w-full text-left"
+          >
+            ease-out - เริ่มเร็ว จบช้า
+          </button>
+          <button
+            class="bg-blue-500 hover:translate-x-8 text-white px-6 py-3 rounded transition ease-in-out duration-500 w-full text-left"
+          >
+            ease-in-out - เริ่มและจบช้า
+          </button>
+        </div>
+      </section>
+
+      <!-- Opacity -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">Opacity (ความจาง)</h2>
+        <div
+          class="flex gap-4 bg-gray-200 p-8 rounded items-center justify-center"
+        >
+          <div
+            class="bg-purple-500 text-white p-4 rounded hover:opacity-0 transition duration-500"
+          >
+            hover:opacity-0
+          </div>
+          <div
+            class="bg-purple-500 text-white p-4 rounded hover:opacity-50 transition duration-500"
+          >
+            hover:opacity-50
+          </div>
+          <div
+            class="opacity-50 bg-purple-500 text-white p-4 rounded hover:opacity-100 transition duration-500"
+          >
+            hover:opacity-100
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="icon" type="image/png" href="../public/images/icon.png" />
+    <title>Responsive Design</title>
+    <!-- Highlight.js -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>
+      hljs.highlightAll();
+    </script>
+  </head>
+  <body class="bg-gray-100 p-4 md:p-8">
+    <a
+      href="../index.html"
+      class="fixed top-4 left-4 bg-white text-purple-500 px-4 py-2 rounded-lg shadow-lg hover:bg-purple-50 transition z-50"
+      >← กลับ</a
+    >
+    <div class="max-w-6xl mx-auto bg-white p-4 md:p-8 rounded-lg space-y-8">
+      <h1 class="text-2xl md:text-4xl font-bold text-center text-purple-600">
+        11 - Responsive Design
+      </h1>
+      <p class="text-center text-gray-600 text-sm md:text-base">
+        การออกแบบให้รองรับทุกขนาดหน้าจอ (มือถือ, แท็บเล็ต, เดสก์ท็อป)
+      </p>
+
+      <!-- Breakpoints -->
+      <section class="space-y-4">
+        <h2
+          class="text-xl md:text-2xl font-bold text-gray-800 border-b-2 border-purple-500 pb-2"
+        >
+          📏 Breakpoints (จุดเปลี่ยนขนาด)
+        </h2>
+        <div
+          class="bg-gradient-to-r from-blue-50 to-purple-50 p-4 md:p-6 rounded-lg"
+        >
+          <table class="w-full text-left text-sm md:text-base">
+            <thead>
+              <tr class="border-b-2 border-purple-300">
+                <th class="py-2 font-bold">Prefix</th>
+                <th class="py-2 font-bold">ขนาดหน้าจอ</th>
+                <th class="py-2 font-bold">อุปกรณ์</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y">
+              <tr>
+                <td class="py-3">
+                  <code class="bg-white px-2 py-1 rounded">-</code>
+                </td>
+                <td class="py-3">0px - 639px</td>
+                <td class="py-3">📱 มือถือ</td>
+              </tr>
+              <tr>
+                <td class="py-3">
+                  <code class="bg-white px-2 py-1 rounded">sm:</code>
+                </td>
+                <td class="py-3">640px+</td>
+                <td class="py-3">📱 มือถือใหญ่</td>
+              </tr>
+              <tr>
+                <td class="py-3">
+                  <code class="bg-white px-2 py-1 rounded">md:</code>
+                </td>
+                <td class="py-3">768px+</td>
+                <td class="py-3">📱 แท็บเล็ต</td>
+              </tr>
+              <tr>
+                <td class="py-3">
+                  <code class="bg-white px-2 py-1 rounded">lg:</code>
+                </td>
+                <td class="py-3">1024px+</td>
+                <td class="py-3">💻 เดสก์ท็อปเล็ก</td>
+              </tr>
+              <tr>
+                <td class="py-3">
+                  <code class="bg-white px-2 py-1 rounded">xl:</code>
+                </td>
+                <td class="py-3">1280px+</td>
+                <td class="py-3">🖥️ เดสก์ท็อปใหญ่</td>
+              </tr>
+              <tr>
+                <td class="py-3">
+                  <code class="bg-white px-2 py-1 rounded">2xl:</code>
+                </td>
+                <td class="py-3">1536px+</td>
+                <td class="py-3">🖥️ จอใหญ่มาก</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-blue-100 border-l-4 border-blue-500 p-4 rounded">
+          <p class="text-sm md:text-base">
+            💡 <strong>Mobile First:</strong> Tailwind เริ่มจากมือถือก่อน
+            แล้วค่อยเพิ่ม prefix สำหรับจอใหญ่ขึ้น
+          </p>
+        </div>
+      </section>
+
+      <!-- ตัวอย่าง 1: Responsive Text -->
+      <section class="space-y-4">
+        <h2
+          class="text-xl md:text-2xl font-bold text-gray-800 border-b-2 border-purple-500 pb-2"
+        >
+          1. Responsive Text Size
+        </h2>
+        <pre><code class="language-html">&lt;h1 class="text-2xl md:text-4xl lg:text-6xl"&gt;
+  หัวข้อใหญ่
+&lt;/h1&gt;</code></pre>
+        <div
+          class="bg-gradient-to-r from-purple-100 to-pink-100 p-6 rounded-lg"
+        >
+          <h1
+            class="text-2xl md:text-4xl lg:text-6xl font-bold text-center text-purple-700"
+          >
+            หัวข้อใหญ่
+          </h1>
+          <p class="text-center text-gray-600 mt-2 text-sm">
+            ลองปรับขนาดหน้าจอ! ข้อความจะเปลี่ยนขนาดตาม
+          </p>
+        </div>
+      </section>
+
+      <!-- ตัวอย่าง 2: Responsive Grid -->
+      <section class="space-y-4">
+        <h2
+          class="text-xl md:text-2xl font-bold text-gray-800 border-b-2 border-purple-500 pb-2"
+        >
+          2. Responsive Grid Columns
+        </h2>
+        <pre><code class="language-html">&lt;div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"&gt;
+  &lt;div&gt;Card 1&lt;/div&gt;
+  &lt;div&gt;Card 2&lt;/div&gt;
+  &lt;div&gt;Card 3&lt;/div&gt;
+  &lt;div&gt;Card 4&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div
+            class="bg-blue-500 text-white p-6 rounded-lg text-center font-bold"
+          >
+            Card 1
+          </div>
+          <div
+            class="bg-purple-500 text-white p-6 rounded-lg text-center font-bold"
+          >
+            Card 2
+          </div>
+          <div
+            class="bg-pink-500 text-white p-6 rounded-lg text-center font-bold"
+          >
+            Card 3
+          </div>
+          <div
+            class="bg-indigo-500 text-white p-6 rounded-lg text-center font-bold"
+          >
+            Card 4
+          </div>
+        </div>
+        <div class="bg-blue-100 p-4 rounded text-sm">
+          <p>📱 มือถือ: 1 คอลัมน์</p>
+          <p>📱 แท็บเล็ต: 2 คอลัมน์</p>
+          <p>💻 เดสก์ท็อป: 4 คอลัมน์</p>
+        </div>
+      </section>
+
+      <!-- ตัวอย่าง 3: Hide/Show -->
+      <section class="space-y-4">
+        <h2
+          class="text-xl md:text-2xl font-bold text-gray-800 border-b-2 border-purple-500 pb-2"
+        >
+          3. Hide & Show Elements
+        </h2>
+        <pre><code class="language-html">&lt;!-- แสดงเฉพาะมือถือ --&gt;
+&lt;div class="block md:hidden"&gt;
+  📱 เห็นแค่มือถือ
+&lt;/div&gt;
+
+&lt;!-- ซ่อนในมือถือ --&gt;
+&lt;div class="hidden md:block"&gt;
+  💻 เห็นแค่จอใหญ่
+&lt;/div&gt;</code></pre>
+        <div class="space-y-4">
+          <div
+            class="block md:hidden bg-green-500 text-white p-6 rounded-lg text-center font-bold"
+          >
+            📱 คุณอยู่ในมือถือ!
+          </div>
+          <div
+            class="hidden md:block bg-blue-500 text-white p-6 rounded-lg text-center font-bold"
+          >
+            💻 คุณอยู่ในจอใหญ่!
+          </div>
+        </div>
+      </section>
+
+      <!-- ตัวอย่าง 4: Responsive Padding -->
+      <section class="space-y-4">
+        <h2
+          class="text-xl md:text-2xl font-bold text-gray-800 border-b-2 border-purple-500 pb-2"
+        >
+          4. Responsive Spacing (Padding/Margin)
+        </h2>
+        <pre><code class="language-html">&lt;div class="p-4 md:p-8 lg:p-12"&gt;
+  Padding เพิ่มตามขนาดจอ
+&lt;/div&gt;</code></pre>
+        <div
+          class="bg-purple-500 text-white p-4 md:p-8 lg:p-12 rounded-lg text-center font-bold"
+        >
+          Padding เพิ่มตามขนาดจอ
+        </div>
+      </section>
+
+      <!-- ตัวอย่าง 5: Responsive Flex Direction -->
+      <section class="space-y-4">
+        <h2
+          class="text-xl md:text-2xl font-bold text-gray-800 border-b-2 border-purple-500 pb-2"
+        >
+          5. Responsive Flex Direction
+        </h2>
+        <pre><code class="language-html">&lt;div class="flex flex-col md:flex-row gap-4"&gt;
+  &lt;div&gt;Item 1&lt;/div&gt;
+  &lt;div&gt;Item 2&lt;/div&gt;
+  &lt;div&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        <div class="flex flex-col md:flex-row gap-4">
+          <div
+            class="bg-blue-500 text-white p-6 rounded-lg flex-1 text-center font-bold"
+          >
+            Item 1
+          </div>
+          <div
+            class="bg-purple-500 text-white p-6 rounded-lg flex-1 text-center font-bold"
+          >
+            Item 2
+          </div>
+          <div
+            class="bg-pink-500 text-white p-6 rounded-lg flex-1 text-center font-bold"
+          >
+            Item 3
+          </div>
+        </div>
+        <div class="bg-blue-100 p-4 rounded text-sm">
+          <p>📱 มือถือ: แนวตั้ง (column)</p>
+          <p>💻 จอใหญ่: แนวนอน (row)</p>
+        </div>
+      </section>
+
+      <!-- ตัวอย่าง 6: Responsive Width -->
+      <section class="space-y-4">
+        <h2
+          class="text-xl md:text-2xl font-bold text-gray-800 border-b-2 border-purple-500 pb-2"
+        >
+          6. Responsive Width
+        </h2>
+        <pre><code class="language-html">&lt;div class="w-full md:w-1/2 lg:w-1/3"&gt;
+  ความกว้างเปลี่ยนตามจอ
+&lt;/div&gt;</code></pre>
+        <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-lg">
+          <div class="w-full md:w-1/2 lg:w-1/3 mx-auto">
+            <div
+              class="bg-purple-500 text-white p-6 rounded-lg text-center font-bold"
+            >
+              Box ขนาดเปลี่ยนตามจอ
+            </div>
+          </div>
+        </div>
+        <div class="bg-blue-100 p-4 rounded text-sm">
+          <p>📱 มือถือ: 100% width</p>
+          <p>📱 แท็บเล็ต: 50% width</p>
+          <p>💻 เดสก์ท็อป: 33.33% width</p>
+        </div>
+      </section>
+
+      <!-- ตัวอย่าง 7: Responsive Image -->
+      <section class="space-y-4">
+        <h2
+          class="text-xl md:text-2xl font-bold text-gray-800 border-b-2 border-purple-500 pb-2"
+        >
+          7. Responsive Image Size
+        </h2>
+        <pre><code class="language-html">&lt;img 
+  class="w-32 md:w-48 lg:w-64 rounded-lg" 
+  src="image.jpg"
+/&gt;</code></pre>
+        <div class="flex justify-center bg-gray-50 p-6 rounded-lg">
+          <div
+            class="w-32 md:w-48 lg:w-64 h-32 md:h-48 lg:h-64 bg-gradient-to-br from-purple-400 to-pink-400 rounded-lg flex items-center justify-center text-white font-bold text-xl"
+          >
+            📷 Image
+          </div>
+        </div>
+      </section>
+
+      <!-- ตัวอย่าง 8: Container -->
+      <section class="space-y-4">
+        <h2
+          class="text-xl md:text-2xl font-bold text-gray-800 border-b-2 border-purple-500 pb-2"
+        >
+          8. Container (จำกัดความกว้าง)
+        </h2>
+        <pre><code class="language-html">&lt;div class="container mx-auto"&gt;
+  เนื้อหาจะไม่กว้างเกินไปในจอใหญ่
+&lt;/div&gt;</code></pre>
+        <div class="bg-blue-50 p-4 rounded-lg">
+          <div
+            class="container mx-auto bg-blue-500 text-white p-6 rounded-lg text-center font-bold"
+          >
+            Container จะปรับตามจอ
+          </div>
+        </div>
+        <div class="bg-blue-100 p-4 rounded text-sm">
+          <p>
+            <code>container</code> จะจำกัดความกว้างไม่ให้เกิน breakpoint และ
+            center อัตโนมัติ
+          </p>
+        </div>
+      </section>
+
+      <!-- ตัวอย่างโปรเจ็กต์จริง -->
+      <section class="space-y-4">
+        <h2
+          class="text-xl md:text-2xl font-bold text-gray-800 border-b-2 border-purple-500 pb-2"
+        >
+          🎯 ตัวอย่างโปรเจ็กต์จริง: Profile Card
+        </h2>
+        <pre><code class="language-html">&lt;div class="flex flex-col md:flex-row gap-4 p-4 md:p-6"&gt;
+  &lt;img class="w-24 md:w-32 rounded-full" /&gt;
+  &lt;div class="flex-1"&gt;
+    &lt;h2 class="text-xl md:text-2xl font-bold"&gt;Name&lt;/h2&gt;
+    &lt;p class="text-sm md:text-base"&gt;Description&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        <div
+          class="bg-white border-2 border-purple-200 rounded-xl overflow-hidden"
+        >
+          <div
+            class="flex flex-col md:flex-row gap-4 md:gap-6 p-4 md:p-6 items-center md:items-start"
+          >
+            <div
+              class="w-24 md:w-32 h-24 md:h-32 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white text-3xl font-bold flex-shrink-0"
+            >
+              JP
+            </div>
+            <div class="flex-1 text-center md:text-left">
+              <h2 class="text-xl md:text-2xl font-bold text-gray-800 mb-2">
+                John Patrick
+              </h2>
+              <p class="text-sm md:text-base text-gray-600 mb-3">
+                Full Stack Developer | Tailwind Enthusiast
+              </p>
+              <div class="flex gap-2 justify-center md:justify-start">
+                <button
+                  class="bg-purple-500 hover:bg-purple-600 text-white px-4 md:px-6 py-2 rounded-lg transition text-sm md:text-base"
+                >
+                  Follow
+                </button>
+                <button
+                  class="border-2 border-purple-500 text-purple-500 hover:bg-purple-50 px-4 md:px-6 py-2 rounded-lg transition text-sm md:text-base"
+                >
+                  Message
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tips -->
+      <section
+        class="bg-gradient-to-r from-purple-100 to-pink-100 p-6 md:p-8 rounded-lg"
+      >
+        <h2
+          class="text-2xl md:text-3xl font-bold text-purple-800 mb-4 text-center"
+        >
+          💡 Tips & Best Practices
+        </h2>
+        <ul class="space-y-2 text-sm md:text-base">
+          <li>
+            ✅ <strong>Mobile First:</strong> เขียนสำหรับมือถือก่อน
+            แล้วค่อยปรับจอใหญ่
+          </li>
+          <li>
+            ✅ <strong>ใช้ md: และ lg:</strong> เป็นหลัก ไม่ต้องใช้ทุก
+            breakpoint
+          </li>
+          <li>
+            ✅ <strong>Test หลายขนาด:</strong> ลองเปิดดูทั้งมือถือ แท็บเล็ต
+            เดสก์ท็อป
+          </li>
+          <li>
+            ✅ <strong>Grid > Float:</strong> ใช้ Grid และ Flexbox แทน Float
+          </li>
+          <li>
+            ✅ <strong>Container:</strong> ใช้ container
+            เพื่อจำกัดความกว้างในจอใหญ่
+          </li>
+          <li>
+            ✅ <strong>Hidden/Block:</strong> ใช้ hidden md:block เพื่อซ่อน/แสดง
+            element
+          </li>
+        </ul>
+      </section>
+
+      <!-- Cheat Sheet -->
+      <section class="space-y-4">
+        <h2
+          class="text-xl md:text-2xl font-bold text-gray-800 border-b-2 border-purple-500 pb-2"
+        >
+          📋 Responsive Cheat Sheet
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm md:text-base">
+          <div class="bg-blue-50 p-4 rounded-lg">
+            <h3 class="font-bold mb-2">Text</h3>
+            <code class="block">text-sm md:text-base lg:text-lg</code>
+          </div>
+          <div class="bg-purple-50 p-4 rounded-lg">
+            <h3 class="font-bold mb-2">Grid</h3>
+            <code class="block">grid-cols-1 md:grid-cols-2 lg:grid-cols-3</code>
+          </div>
+          <div class="bg-pink-50 p-4 rounded-lg">
+            <h3 class="font-bold mb-2">Padding</h3>
+            <code class="block">p-4 md:p-6 lg:p-8</code>
+          </div>
+          <div class="bg-indigo-50 p-4 rounded-lg">
+            <h3 class="font-bold mb-2">Width</h3>
+            <code class="block">w-full md:w-1/2 lg:w-1/3</code>
+          </div>
+          <div class="bg-green-50 p-4 rounded-lg">
+            <h3 class="font-bold mb-2">Flex Direction</h3>
+            <code class="block">flex-col md:flex-row</code>
+          </div>
+          <div class="bg-yellow-50 p-4 rounded-lg">
+            <h3 class="font-bold mb-2">Hide/Show</h3>
+            <code class="block">hidden md:block</code>
+            <code class="block">block md:hidden</code>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

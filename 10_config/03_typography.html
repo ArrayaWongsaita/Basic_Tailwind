@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="icon" type="image/png" href="../public/images/icon.png" />
+    <title>Typography Config</title>
+    <!-- Highlight.js -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>
+      hljs.highlightAll();
+    </script>
+    <style type="text/tailwindcss">
+      @theme {
+        --font-sans: "Inter", system-ui, sans-serif;
+        --font-display: "Kanit", sans-serif;
+        --font-mono: "Fira Code", monospace;
+        --font-size-xs: 0.75rem;
+        --font-size-sm: 0.875rem;
+        --font-size-base: 1rem;
+        --font-size-xl: 1.25rem;
+        --font-size-2xl: 1.5rem;
+        --font-weight-light: 300;
+        --font-weight-normal: 400;
+        --font-weight-bold: 700;
+        --line-height-tight: 1.25;
+        --line-height-normal: 1.5;
+        --line-height-loose: 2;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 p-8">
+    <a
+      href="../index.html"
+      class="fixed top-4 left-4 bg-white text-purple-500 px-4 py-2 rounded-lg shadow-lg hover:bg-purple-50 transition z-50"
+      >← กลับ</a
+    >
+    <div class="max-w-3xl mx-auto bg-white p-8 rounded-lg">
+      <h1 class="text-3xl font-bold mb-8 text-gray-800">
+        03 - Typography (ตัวอักษร)
+      </h1>
+
+      <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">Font Variables</h2>
+        <pre><code class="language-css">@theme {
+  /* Font Families */
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Kanit", sans-serif;
+  --font-mono: "Fira Code", monospace;
+  
+  /* Font Sizes */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  
+  /* Font Weights */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-bold: 700;
+  
+  /* Line Heights */
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-loose: 2;
+}</code></pre>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">ตัวอย่างการใช้งาน</h2>
+        <div class="space-y-2">
+          <p class="text-xs">text-xs - ขนาดเล็กมาก</p>
+          <p class="text-sm">text-sm - ขนาดเล็ก</p>
+          <p class="text-base">text-base - ขนาดปกติ</p>
+          <p class="text-xl">text-xl - ขนาดใหญ่</p>
+          <p class="text-2xl">text-2xl - ขนาดใหญ่มาก</p>
+        </div>
+      </section>
+    </div>
+
+    <nav class="fixed bottom-0 left-0 right-0 p-4">
+      <div class="max-w-3xl test mx-auto flex justify-between">
+        <a
+          href="./02_colors.html"
+          class="bg-purple-500 text-white px-6 py-2 rounded-lg hover:bg-purple-600 transition"
+          >← Back</a
+        >
+        <a
+          href="./04_spacing.html"
+          class="bg-purple-500 text-white px-6 py-2 rounded-lg hover:bg-purple-600 transition"
+          >Next →</a
+        >
+      </div>
+    </nav>
+  </body>
+</html>

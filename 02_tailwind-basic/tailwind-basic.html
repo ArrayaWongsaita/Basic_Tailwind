@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="../public/images/icon.png" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Document</title>
+  </head>
+  <body class="bg-purple-500 min-h-screen">
+    <a
+      href="../index.html"
+      class="fixed top-4 left-4 bg-white text-purple-500 px-4 py-2 rounded-lg shadow-lg hover:bg-purple-50 transition"
+      >← กลับ</a
+    >
+    <div class="flex justify-center items-center min-h-screen p-6">
+      <!-- Card -->
+      <div class="bg-white rounded-lg shadow-md p-6 m-4 max-w-[400px] w-full">
+        <!-- Avatar -->
+        <div class="flex items-center gap-4 m-2">
+          <div class="bg-purple-500 rounded-full w-[60px] h-[60px]"></div>
+          <div>
+            <h2 class="text-xl font-bold">Jane Smith</h2>
+            <p class="text-sm text-gray-500">Developer</p>
+          </div>
+        </div>
+
+        <!-- Info Box -->
+        <div class="bg-blue-500 rounded-lg p-4 m-2">
+          <p class="text-white text-sm">
+            Welcome! This is a simple card built with custom utility classes.
+          </p>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex gap-4 m-2">
+          <button
+            class="bg-purple-500 text-white rounded-lg w-full py-3 px-6 font-semibold cursor-pointer transition-transform hover:scale-105"
+          >
+            Follow
+          </button>
+          <button
+            class="bg-white rounded-lg w-full py-3 px-6 border-2 border-purple-500 text-purple-500 font-semibold cursor-pointer transition-transform hover:scale-105"
+          >
+            Message
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="icon" type="image/png" href="../public/images/icon.png" />
+    <title>Spacing Config</title>
+    <!-- Highlight.js -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>
+      hljs.highlightAll();
+    </script>
+    <style type="text/tailwindcss">
+      @theme {
+        --spacing-xs: 0.5rem;
+        --spacing-sm: 0.75rem;
+        --spacing-md: 1rem;
+        --spacing-lg: 1.5rem;
+        --spacing-xl: 2rem;
+        --spacing-2xl: 3rem;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 p-8">
+    <a
+      href="../index.html"
+      class="fixed top-4 left-4 bg-white text-purple-500 px-4 py-2 rounded-lg shadow-lg hover:bg-purple-50 transition z-50"
+      >← กลับ</a
+    >
+    <div class="max-w-3xl mx-auto bg-white p-8 rounded-lg">
+      <h1 class="text-3xl font-bold mb-8 text-gray-800">
+        04 - Spacing (ระยะห่าง)
+      </h1>
+
+      <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">Spacing Variables</h2>
+        <pre><code class="language-css">@theme {
+  /* Spacing - ใช้กับ padding, margin, gap */
+  --spacing-xs: 0.5rem;    /* 8px */
+  --spacing-sm: 0.75rem;   /* 12px */
+  --spacing-md: 1rem;      /* 16px */
+  --spacing-lg: 1.5rem;    /* 24px */
+  --spacing-xl: 2rem;      /* 32px */
+  --spacing-2xl: 3rem;     /* 48px */
+}</code></pre>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">ตัวอย่างการใช้งาน Padding</h2>
+        <div class="space-y-3">
+          <div class="bg-blue-500 text-white p-xs rounded-md">
+            padding-xs (0.5rem)
+          </div>
+          <div class="bg-blue-500 text-white p-sm rounded-md">
+            padding-sm (0.75rem)
+          </div>
+          <div class="bg-blue-500 text-white p-md rounded-md">
+            padding-md (1rem)
+          </div>
+          <div class="bg-blue-500 text-white p-lg rounded-md">
+            padding-lg (1.5rem)
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">ตัวอย่างการใช้งาน Gap</h2>
+        <div class="flex gap-sm">
+          <div class="bg-purple-500 text-white p-4 rounded-md">gap-sm</div>
+          <div class="bg-purple-500 text-white p-4 rounded-md">gap-sm</div>
+          <div class="bg-purple-500 text-white p-4 rounded-md">gap-sm</div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="fixed bottom-0 left-0 right-0 p-4">
+      <div class="max-w-3xl mx-auto flex justify-between">
+        <a
+          href="./03_typography.html"
+          class="bg-purple-500 text-white px-6 py-2 rounded-lg hover:bg-purple-600 transition"
+          >← Back</a
+        >
+        <a
+          href="./05_layer-base.html"
+          class="bg-purple-500 text-white px-6 py-2 rounded-lg hover:bg-purple-600 transition"
+          >Next →</a
+        >
+      </div>
+    </nav>
+  </body>
+</html>

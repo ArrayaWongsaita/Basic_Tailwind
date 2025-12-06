@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="icon" type="image/png" href="../public/images/icon.png" />
+    <title>Layer Utilities</title>
+    <!-- Highlight.js -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>
+      hljs.highlightAll();
+    </script>
+    <style type="text/tailwindcss">
+      @layer utilities {
+        .gradient-text {
+          background: linear-gradient(to right, #3b82f6, #8b5cf6);
+        }
+        .center-flex {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .hover-lift:hover {
+          transform: translateY(-4px);
+        }
+        .spinner {
+          border: 4px solid #f3f4f6;
+          border-top: 4px solid #3b82f6;
+          border-radius: 50%;
+          width: 40px;
+          height: 40px;
+          animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+          0% {
+            transform: rotate(0deg);
+          }
+          100% {
+            transform: rotate(360deg);
+          }
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 p-8">
+    <a
+      href="../index.html"
+      class="fixed top-4 left-4 bg-white text-purple-500 px-4 py-2 rounded-lg shadow-lg hover:bg-purple-50 transition z-50"
+      >← กลับ</a
+    >
+    <div class="max-w-3xl mx-auto bg-white p-8 rounded-lg">
+      <h1 class="text-3xl font-bold mb-8 text-gray-800">
+        07 - @layer utilities (Utility Classes)
+      </h1>
+
+      <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">
+          @layer utilities - สร้าง Custom Utilities
+        </h2>
+        <pre><code class="language-css">@layer utilities {
+  /* Gradient Text */
+  .gradient-text {
+    background: linear-gradient(to right, #3b82f6, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  /* Center */
+  .center-flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* Hover Effects */
+  .hover-lift:hover {
+    transform: translateY(-4px);
+  }
+}</code></pre>
+        <p class="mt-2 text-gray-600 text-sm italic">
+          @layer utilities ใช้สำหรับสร้าง utility class พิเศษที่ไม่มีใน Tailwind
+        </p>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">ตัวอย่างการใช้งาน</h2>
+        <div class="p-4 bg-gray-50 rounded-md border border-gray-200 space-y-4">
+          <h2 class="gradient-text text-2xl font-bold">Gradient Text</h2>
+
+          <div class="center-flex bg-blue-500 text-white p-8 rounded-md">
+            Center Flex
+          </div>
+
+          <div
+            class="hover-lift bg-white p-6 rounded-md shadow-md cursor-pointer"
+          >
+            Hover Lift Effect
+          </div>
+
+          <div class="spinner"></div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="fixed bottom-0 left-0 right-0 p-4">
+      <div class="max-w-3xl mx-auto flex justify-between">
+        <a
+          href="./06_layer-components.html"
+          class="bg-purple-500 text-white px-6 py-2 rounded-lg hover:bg-purple-600 transition"
+          >← Back</a
+        >
+        <a
+          href="../index.html"
+          class="bg-gray-200 text-gray-500 px-6 py-2 rounded-lg cursor-not-allowed"
+          >Next →</a
+        >
+      </div>
+    </nav>
+  </body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="icon" type="image/png" href="../public/images/icon.png" />
+    <title>Tailwind Advantages</title>
+    <!-- Highlight.js -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>
+      hljs.highlightAll();
+    </script>
+  </head>
+  <body class="bg-gray-100 p-8">
+    <a
+      href="../index.html"
+      class="fixed top-4 left-4 bg-white text-purple-500 px-4 py-2 rounded-lg shadow-lg hover:bg-purple-50 transition z-50"
+      >← กลับ</a
+    >
+    <div class="max-w-4xl mx-auto bg-white p-8 rounded-lg space-y-12">
+      <h1 class="text-4xl font-bold text-center text-purple-600 mb-4">
+        12 - สิ่งที่ CSS ทำยาก แต่ Tailwind ทำได้ง่าย
+      </h1>
+
+      <!-- 1. Hover States -->
+      <section class="space-y-4">
+        <h2
+          class="text-2xl font-bold text-gray-800 border-b-2 border-purple-500 pb-2"
+        >
+          1. Hover & Focus States
+        </h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <h3 class="font-semibold mb-2 text-red-600">❌ CSS แบบเดิม</h3>
+            <pre><code class="language-css">.button {
+  background: blue;
+  color: white;
+}
+
+.button:hover {
+  background: darkblue;
+  transform: scale(1.05);
+}
+
+.button:focus {
+  outline: 2px solid blue;
+}</code></pre>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-2 text-green-600">✅ Tailwind</h3>
+            <pre><code class="language-html">&lt;button class="bg-blue-500 text-white 
+  hover:bg-blue-700 hover:scale-105 
+  focus:ring-2 focus:ring-blue-500"&gt;
+  Click Me
+&lt;/button&gt;</code></pre>
+          </div>
+        </div>
+        <div class="mt-4 p-4 bg-blue-50 rounded-lg flex gap-4">
+          <button
+            class="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-700 hover:scale-105 transition"
+          >
+            Hover ฉันสิ
+          </button>
+          <button
+            class="bg-purple-500 text-white px-6 py-3 rounded-lg hover:bg-purple-700 hover:-translate-y-1 hover:shadow-lg transition"
+          >
+            Hover ฉันด้วย
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. Group Hover -->
+      <section class="space-y-4">
+        <h2
+          class="text-2xl font-bold text-gray-800 border-b-2 border-purple-500 pb-2"
+        >
+          5. Group Hover (Hover พ่อแม่ลูกเปลี่ยน)
+        </h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <h3 class="font-semibold mb-2 text-red-600">❌ CSS แบบเดิม</h3>
+            <pre><code class="language-css">.card:hover .title {
+  color: blue;
+}
+
+.card:hover .icon {
+  transform: scale(1.2);
+}</code></pre>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-2 text-green-600">✅ Tailwind</h3>
+            <pre><code class="language-html">&lt;div class="group"&gt;
+  &lt;h3 class="group-hover:text-blue-500"&gt;
+    Title
+  &lt;/h3&gt;
+  &lt;span class="group-hover:scale-110"&gt;
+    Icon
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        <div class="mt-4 p-4 bg-blue-50 rounded-lg">
+          <div
+            class="group bg-white p-6 rounded-lg cursor-pointer hover:bg-purple-50 transition"
+          >
+            <h3
+              class="text-xl font-bold group-hover:text-purple-600 transition"
+            >
+              ลองวาง Mouse ที่การ์ดนี้
+            </h3>
+            <p class="text-gray-600 group-hover:text-purple-500 transition">
+              ข้อความนี้จะเปลี่ยนสี
+            </p>
+            <span
+              class="text-4xl inline-block group-hover:scale-125 group-hover:rotate-12 transition"
+            >
+              🎨
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Arbitrary Values -->
+      <section class="space-y-4">
+        <h2
+          class="text-2xl font-bold text-gray-800 border-b-2 border-purple-500 pb-2"
+        >
+          6. Arbitrary Values (ค่าแบบกำหนดเอง)
+        </h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <h3 class="font-semibold mb-2 text-red-600">❌ CSS แบบเดิม</h3>
+            <pre><code class="language-css">.custom-box {
+  width: 137px;
+  background: #FF6B9D;
+  padding: 1.375rem;
+}</code></pre>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-2 text-green-600">✅ Tailwind</h3>
+            <pre><code class="language-html">&lt;div class="w-[137px] bg-[#FF6B9D] 
+            p-[1.375rem]"&gt;
+  ใช้ค่าแปลกๆ ได้เลย!
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        <div class="mt-4 p-4 bg-blue-50 rounded-lg">
+          <div
+            class="w-[200px] h-[80px] bg-[#FF6B9D] text-white flex items-center justify-center rounded-[20px] font-bold"
+          >
+            Custom Values!
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Pseudo Elements -->
+      <section class="space-y-4">
+        <h2
+          class="text-2xl font-bold text-gray-800 border-b-2 border-purple-500 pb-2"
+        >
+          7. Pseudo Elements (before, after)
+        </h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <h3 class="font-semibold mb-2 text-red-600">❌ CSS แบบเดิม</h3>
+            <pre><code class="language-css">.badge::before {
+  content: "★";
+  color: gold;
+}</code></pre>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-2 text-green-600">✅ Tailwind</h3>
+            <pre><code class="language-html">&lt;div class="before:content-['★'] 
+  before:text-yellow-400"&gt;
+  Badge
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        <div class="mt-4 p-4 bg-blue-50 rounded-lg">
+          <div class="before:content-['⭐'] before:mr-2 text-xl font-bold">
+            Premium Badge
+          </div>
+          <div
+            class="after:content-['✓'] after:ml-2 after:text-green-500 text-xl font-bold mt-2"
+          >
+            Verified Account
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Gradient Backgrounds -->
+      <section class="space-y-4">
+        <h2
+          class="text-2xl font-bold text-gray-800 border-b-2 border-purple-500 pb-2"
+        >
+          8. Gradient Backgrounds
+        </h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <h3 class="font-semibold mb-2 text-red-600">❌ CSS แบบเดิม</h3>
+            <pre><code class="language-css">.gradient {
+  background: linear-gradient(
+    to right,
+    #667eea,
+    #764ba2
+  );
+}</code></pre>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-2 text-green-600">✅ Tailwind</h3>
+            <pre><code class="language-html">&lt;div class="bg-gradient-to-r 
+  from-purple-500 to-pink-500"&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        <div class="mt-4 p-4 bg-blue-50 rounded-lg space-y-2">
+          <div
+            class="bg-gradient-to-r from-purple-500 to-pink-500 text-white p-4 rounded-lg text-center font-bold"
+          >
+            ไล่สีซ้าย-ขวา
+          </div>
+          <div
+            class="bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 text-white p-4 rounded-lg text-center font-bold"
+          >
+            ไล่สีแบบ 3 สี
+          </div>
+          <div
+            class="bg-gradient-to-t from-green-400 to-blue-500 text-white p-4 rounded-lg text-center font-bold"
+          >
+            ไล่สีล่าง-บน
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Space Between -->
+      <section class="space-y-4">
+        <h2
+          class="text-2xl font-bold text-gray-800 border-b-2 border-purple-500 pb-2"
+        >
+          9. Space Between (เว้นระยะระหว่างลูก)
+        </h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <h3 class="font-semibold mb-2 text-red-600">❌ CSS แบบเดิม</h3>
+            <pre><code class="language-css">.item:not(:last-child) {
+  margin-right: 1rem;
+}</code></pre>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-2 text-green-600">✅ Tailwind</h3>
+            <pre><code class="language-html">&lt;div class="space-x-4"&gt;
+  &lt;button&gt;1&lt;/button&gt;
+  &lt;button&gt;2&lt;/button&gt;
+  &lt;button&gt;3&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        <div class="mt-4 p-4 bg-blue-50 rounded-lg">
+          <div class="space-x-4">
+            <button class="bg-purple-500 text-white px-6 py-2 rounded-lg">
+              Button 1
+            </button>
+            <button class="bg-blue-500 text-white px-6 py-2 rounded-lg">
+              Button 2
+            </button>
+            <button class="bg-pink-500 text-white px-6 py-2 rounded-lg">
+              Button 3
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- สรุป -->
+      <section
+        class="bg-gradient-to-r from-purple-100 to-pink-100 p-8 rounded-lg"
+      >
+        <h2 class="text-3xl font-bold text-center text-purple-800 mb-4">
+          🎯 สรุป
+        </h2>
+        <ul class="space-y-2 text-lg">
+          <li>✅ <strong>Hover/Focus</strong> - เขียนในบรรทัดเดียว</li>
+          <li>✅ <strong>Dark Mode</strong> - เพิ่ม dark: ได้เลย</li>
+          <li>✅ <strong>Flexbox & Grid</strong> - จัดวางง่ายมาก</li>
+          <li>✅ <strong>Animation</strong> - มี built-in พร้อมใช้</li>
+          <li>✅ <strong>Group Hover</strong> - Hover พ่อลูกเปลี่ยน</li>
+          <li>✅ <strong>Arbitrary Values</strong> - ใช้ค่าแปลกๆ ได้</li>
+          <li>✅ <strong>Pseudo Elements</strong> - before/after ง่าย</li>
+          <li>✅ <strong>Gradient</strong> - สร้างไล่สีง่ายมาก</li>
+          <li>✅ <strong>Space Between</strong> - เว้นระยะอัตโนมัติ</li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>

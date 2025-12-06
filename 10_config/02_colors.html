@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="icon" type="image/png" href="../public/images/icon.png" />
+    <title>Colors Config</title>
+    <!-- Highlight.js -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>
+      hljs.highlightAll();
+    </script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-primary: #3b82f6;
+        --color-secondary: #8b5cf6;
+        --color-accent: #f59e0b;
+        --color-brand-50: #f0f9ff;
+        --color-brand-500: #0ea5e9;
+        --color-brand-900: #0c4a6e;
+        --radius-md: 0.5rem;
+        --radius-lg: 1rem;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 p-8">
+    <a
+      href="../index.html"
+      class="fixed top-4 left-4 bg-white text-purple-500 px-4 py-2 rounded-lg shadow-lg hover:bg-purple-50 transition z-50"
+      >← กลับ</a
+    >
+    <div class="max-w-3xl mx-auto bg-white p-8 rounded-lg">
+      <h1 class="text-3xl font-bold mb-8 text-gray-800">02 - Colors (สี)</h1>
+
+      <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">Color Variables</h2>
+        <pre><code class="language-css">@theme {
+  /* สีพื้นฐาน */
+  --color-primary: #3b82f6;
+  --color-secondary: #8b5cf6;
+  --color-accent: #f59e0b;
+  
+  /* สีแบบมีระดับ */
+  --color-brand-50: #f0f9ff;
+  --color-brand-500: #0ea5e9;
+  --color-brand-900: #0c4a6e;
+}</code></pre>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">ตัวอย่างการใช้งาน</h2>
+        <div class="grid grid-cols-3 gap-4">
+          <div
+            class="bg-primary text-white p-8 rounded-md text-center font-bold"
+          >
+            Primary
+          </div>
+          <div
+            class="bg-secondary text-white p-8 rounded-md text-center font-bold"
+          >
+            Secondary
+          </div>
+          <div
+            class="bg-accent text-white p-8 rounded-md text-center font-bold"
+          >
+            Accent
+          </div>
+          <div
+            class="bg-brand-50 text-gray-800 p-8 rounded-md text-center font-bold"
+          >
+            Brand 50
+          </div>
+          <div
+            class="bg-brand-500 text-white p-8 rounded-md text-center font-bold"
+          >
+            Brand 500
+          </div>
+          <div
+            class="bg-brand-900 text-white p-8 rounded-md text-center font-bold"
+          >
+            Brand 900
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="fixed bottom-0 left-0 right-0 p-4">
+      <div class="max-w-3xl mx-auto flex justify-between">
+        <a
+          href="./01_import-theme.html"
+          class="bg-purple-500 text-white px-6 py-2 rounded-lg hover:bg-purple-600 transition"
+          >← Back</a
+        >
+        <a
+          href="./03_typography.html"
+          class="bg-purple-500 text-white px-6 py-2 rounded-lg hover:bg-purple-600 transition"
+          >Next →</a
+        >
+      </div>
+    </nav>
+  </body>
+</html>

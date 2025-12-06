@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="icon" type="image/png" href="../public/images/icon.png" />
+    <title>Config Basics</title>
+    <!-- Highlight.js -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>
+      hljs.highlightAll();
+    </script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-primary: #3b82f6;
+        --color-secondary: #8b5cf6;
+        --spacing-sm: 0.75rem;
+        --spacing-md: 1rem;
+        --spacing-lg: 1.5rem;
+        --radius-sm: 0.25rem;
+        --radius-md: 0.5rem;
+        --radius-lg: 1rem;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 p-8">
+    <a
+      href="../index.html"
+      class="fixed top-4 left-4 bg-white text-purple-500 px-4 py-2 rounded-lg shadow-lg hover:bg-purple-50 transition z-50"
+      >← กลับ</a
+    >
+    <div class="max-w-3xl mx-auto bg-white p-8 rounded-lg">
+      <h1 class="text-3xl font-bold mb-8 text-primary">01 - Theme</h1>
+
+      <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">
+          @theme - กำหนดค่า Design System
+        </h2>
+
+        <pre><code class="language-css">@theme {
+  /* Colors */
+  --color-primary: #3b82f6;
+  --color-secondary: #8b5cf6;
+  
+  /* Spacing */
+  --spacing-sm: 0.75rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  
+  /* Border Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+}</code></pre>
+        <p class="mt-2 text-gray-600 text-sm">
+          ใน @theme คุณกำหนดตัวแปรทั้งหมดที่ต้องการใช้
+        </p>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">ตัวอย่างการใช้งาน</h2>
+        <div class="flex gap-4 mt-4">
+          <div class="bg-primary text-white p-4 rounded-md font-bold">
+            bg-primary
+          </div>
+          <div class="bg-secondary text-white p-4 rounded-md font-bold">
+            bg-secondary
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="fixed bottom-0 left-0 right-0 p-4">
+      <div class="max-w-3xl mx-auto flex justify-between">
+        <a
+          href="../index.html"
+          class="bg-gray-200 text-gray-500 px-6 py-2 rounded-lg cursor-not-allowed"
+          >← Back</a
+        >
+        <a
+          href="./02_colors.html"
+          class="bg-purple-500 text-white px-6 py-2 rounded-lg hover:bg-purple-600 transition"
+          >Next →</a
+        >
+      </div>
+    </nav>
+  </body>
+</html>
